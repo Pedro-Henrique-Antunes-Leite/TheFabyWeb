@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Suporte ao jogador de The Faby." />
+  <title>Suporte ao Jogador — The Faby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="support-page">
+  <nav class="main-nav" aria-label="Navegação principal">
+    <a class="nav-brand" href="index.html">
+      <span class="nav-logo">✦</span>
+      <span class="nav-name">The Faby</span>
+    </a>
+  </nav>
+
+  <main class="section support-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Central do Jogador</span>
+        <h1 class="section-title">Suporte ao Jogador</h1>
+        <p class="section-subtitle">Encontre ajuda ou envie sua dúvida diretamente para nossa equipe.</p>
+      </div>
+
+      <div class="support-grid">
+        <article class="support-card">
+          <span class="support-card-icon">✉️</span>
+          <h3>E-mail de contato</h3>
+          <p>Para dúvidas, suporte e problemas com o jogo:</p>
+          <a href="mailto:contato@thefaby.online">contato@thefaby.online</a>
+        </article>
+
+        <article class="support-card">
+          <span class="support-card-icon">🧪</span>
+          <h3>Versão de Teste</h3>
+          <p>A versão de teste está indisponível no momento.</p>
+        </article>
+
+        <article class="support-card">
+          <span class="support-card-icon">👑</span>
+          <h3>Versão Oficial</h3>
+          <p>O lançamento oficial ainda não está disponível.</p>
+        </article>
+      </div>
+
+      <div class="support-form-card">
+        <h3>Enviar uma solicitação</h3>
+        <p>O formulário abrirá seu aplicativo de e-mail com a mensagem preenchida.</p>
+        <form class="support-form" id="supportForm">
+          <input type="text" id="supportName" name="name" placeholder="Seu nome" required />
+          <input type="email" id="supportEmail" name="email" placeholder="Seu e-mail" required />
+          <select id="supportSubject" name="subject" required>
+            <option value="" selected disabled>Selecione o assunto</option>
+            <option value="Problema no jogo">Problema no jogo</option>
+            <option value="Versão de teste">Versão de teste</option>
+            <option value="Versão oficial">Versão oficial</option>
+            <option value="Outra dúvida">Outra dúvida</option>
+          </select>
+          <textarea id="supportMessage" name="message" placeholder="Descreva sua solicitação" required></textarea>
+          <button type="submit" class="btn btn-primary">
+            <span class="btn-icon">✉</span> Enviar por E-mail
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('supportForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById('supportName').value.trim();
+      const email = document.getElementById('supportEmail').value.trim();
+      const subject = document.getElementById('supportSubject').value;
+      const message = document.getElementById('supportMessage').value.trim();
+
+      const body = [
+        'Nome: ' + name,
+        'E-mail: ' + email,
+        '',
+        message
+      ].join('\n');
+
+      window.location.href =
+        'mailto:contato@thefaby.online?subject=' +
+        encodeURIComponent('[Suporte The Faby] ' + subject) +
+        '&body=' + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>
